@@ -1,0 +1,60 @@
+bug_maze_amcl+odom
+ssh pi@192.168.62.100
+# 小车上三个都要启动，这次必须包含 navigation.launch  这个是启动amcl的 on the car
+roslaunch arebot_bringup arebot_bringup_slam_nav.launch
+roslaunch navigation navigation.launch map_name:=maze_map
+roslaunch usb_cam usb_cam.launch
+# 虚拟机上 on the virtual machine
+~/桌面/sync_robot_time.sh
+cd ~/tutorial_ws/src/bug_algorithm/script
+python bug_maze_acml_speedslow_bug0+A.py real image=/usb_cam/image_raw/compressed
+
+
+python bug_maze_acml_speedslow.py real odom image=/usb_cam/image_raw/compressed（同樣支援 odom 參數，但無動態牆面校正）
+//
+python bug_mazeodom.py real image=/usb_cam/image_raw/compressed
+
+python bug_mazeodom.py real start image=/usb_cam/image_raw/compressed（(若需要啟用光達啟動牆面校正，可加上 start 參數）这个可以！！！好像有点撞墙
+
+
+odom运行不了 只有雷达可以
+
+//odom 不需要 但是不能用手拿
+//amcl 需要2D position setting
+
+上机前建议在实验室里先做两个检查，能提前发现跳变这类故障：
+rosrun tf tf_monitor odom base_footprint     # 看 authority 有没有两个发布者
+再让机器人原地转两圈，看 RViz 里 odom 轨迹是不是平滑。
+
+first
+~/桌面/sync_robot_time.sh
+
+小车上
+roslaunch arebot_bringup arebot_bringup_slam_nav.launch
+roslaunch navigation navigation.launch map_name:=maze_map
+roslaunch usb_cam usb_cam.launch
+
+虚拟机上的摄像头（画质大）
+rostopic hz /usb_cam/image_raw
+rosrun image_view image_view image:=/usb_cam/image_raw
+
+rosrun image_view image_view image:=/usb_cam/image_raw _image_transport:=compressed
+
+rviz（压缩画质）
+在rviz上：rosrun image view image view image: =/usb cam/image_raw image_transport:=compressed
+
+虚拟机上运行使其动起来：
+cd ~/tutorial_ws/src/bug_algorithm/script
+python bug_maze.py real image=/usb_cam/image_raw/compressed
+
+python bug_maze_acml.py real image=/usb_cam/image_raw/compressed
+
+source ~/arebot_ws/devel/setup.bash
+roslaunch navigation navigation.launch map_name:=maze_map
+
+cd 放maze_map文件的文件夹
+scp maze_map.pgm maze_map.yaml pi@192.168.62.100:/home/pi/arebot_ws/src/robot/arebot_navigation/maps
+ssh pi@192.168.62.100
+roslaunch arebot_navigation navigation.launch map_name:=maze_map
+
+

@@ -1,0 +1,24 @@
+cd ~/szarobotsim
+source devel/setup.bash
+roslaunch my_simrobot navigationsim_bringup.launch
+
+source ~/szarobotsim/devel/setup.bash
+cd ~/tutorial_ws/src/bug_algorithm/script
+python bug_mazeodom.py
+
+
+python bug2_maze.py
+python bug_mazeodom_bug0.py odom
+
+Open a new terminal
+sudo gedit ~/.bashrc
+PW:1234
+Modify IP address
+source ~/.bashrc
+
+export ROS_MASTER_URI=http://192.168.62.100:11311
+export ROS_HOSTNAME=192.168.62.101
+
+127.0.0.1
+
+https://connecthkuhk-my.sharepoint.com/:u:/g/personal/u3674610_connect_hku_hk/IQDBNzJxKQ4WSYDINHsHczwkAdlF83czWJNF98pMORXkGmc?e=fHDkv2
